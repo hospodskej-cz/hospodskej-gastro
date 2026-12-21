@@ -1,0 +1,19 @@
+{
+  "name": "hospodskej",
+  "owner": {
+    "name": "Hospodskej",
+    "email": "info@hospodskej.cz"
+  },
+  "metadata": {
+    "description": "Claude plugins published by Hospodskej."
+  },
+  "plugins": [
+    {
+      "name": "hospodskej-gastro",
+      "source": "./plugins/hospodskej-gastro",
+      "description": "The gastro plugin. Skills for the work a restaurant, café or bar actually runs on: reconciling the daily closing down to concrete items, the morning numbers, stock variance against what the POS sold, supplier invoices into stock, ordering, food-safety incidents and corrective actions, equipment breakdowns, event and catering offers, and recipe and menu costing. Works with the Hospodskej connector once connected, reads POS and accounting exports when a system has no connector, and connects anything else through custom-connector. Install and ask Claude to set the venue up.",
+      "category": "productivity",
+      "homepage": "https://hospodskej.cz"
+    }
+  ]
+}
