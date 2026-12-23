@@ -6,8 +6,8 @@ food-cost percentage ends up 3 points off and nobody can say why.
 
 ## Rules
 
-1. **Compute, then quote.** Run the arithmetic in code (Python, a SQL query,
-   `${CLAUDE_PLUGIN_ROOT}/shared/scripts/figures.py`), then copy the printed
+1. **Compute, then quote.** Run the arithmetic in code (a script written
+   for this run, a SQL query), then copy the printed
    values into the reply. Never retype, re-round or recompute a number by
    hand after the code ran.
 2. **Every run emits a figures block** before the prose is written:
@@ -35,15 +35,19 @@ food-cost percentage ends up 3 points off and nobody can say why.
    figure ("podle get_revenue"), but if the skill derives anything from it,
    the derivation is computed and shown.
 
-## figures.py
+## When the data is a file
 
-`${CLAUDE_PLUGIN_ROOT}/shared/scripts/figures.py` is a stdlib-only helper: it
-reads a CSV or JSON list, applies an optional filter, computes sums, counts,
-group-bys and ratios, and prints both the values and a ready figures block in
-Markdown. Run it with `python -I`. It writes nothing. Use it when the data is a
-file; use SQL or the connector's own aggregates when the data lives there.
+The plugin ships no code. Write a short script for the run, standard library
+only, read-only, and make it:
 
-```
-python -I "${CLAUDE_PLUGIN_ROOT}/shared/scripts/figures.py" sales.csv \
-  --sum amount_net --count --group-by category --where "business_day=2026-12-19"
-```
+- **parse Czech numbers explicitly**: `48 312,40`, `31,2 %`, `1 200 Kč`,
+  including non-breaking spaces;
+- **count what it could not read** and report it as *missing or unreadable,
+  excluded*, never as 0;
+- **stop when a named column is not in the file** and list the columns that
+  are, instead of summing nothing;
+- **use decimal arithmetic for money** and take a ratio only over rows that
+  have both values; a zero denominator is `chybí`, not 0 %;
+- print the figures block.
+
+When the data lives in a connector or a database, use its own aggregates.

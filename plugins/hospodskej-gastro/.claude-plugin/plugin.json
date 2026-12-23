@@ -1,7 +1,7 @@
 {
   "name": "hospodskej-gastro",
   "displayName": "Hospodskej Gastro",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The gastro plugin. Skills for the work a restaurant, café or bar actually runs on: reconciling the daily closing down to concrete items, the morning numbers, stock variance against what the POS sold, supplier invoices into stock, ordering, food-safety incidents and corrective actions, equipment breakdowns, event and catering offers, and recipe and menu costing. Works with the Hospodskej connector once connected, reads POS and accounting exports when a system has no connector, and connects anything else through custom-connector. Install and ask Claude to set the venue up.",
   "author": {
     "name": "Hospodskej",

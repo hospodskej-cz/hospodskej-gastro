@@ -6,147 +6,93 @@ compatibility: "Requires none. Chains incident-writeup and root-cause and reads 
 
 # Incident to corrective action
 
-Chain 2. `incident-writeup` → `root-cause`.
-
-The path from "host našel v guláši plast" to "víme proč, změnili jsme to, a
-za týden ověříme, že to drží". Without a chain the two halves drift apart:
-the incident is written in the rush of service and the cause is never
-looked for, or the cause is "found" the same evening, before anyone has
-checked the containers, and the fix goes in against the wrong mechanism.
+Chain 2. `incident-writeup` → `root-cause`. Load each member before its steps:
+a chain that works from memory of its members drops their rules. This file
+holds only the order, the gates and the hand-offs.
 
 **Quick start**
 
-→ Safety first; write the incident against a cited rule; five places; history now
-→ Gate 1: the responsible person approves the incident
-→ Clocks checked, patterns computed, ranked candidate chains, cheapest test
-→ Corrective-action plan; effectiveness check empty
+→ Safety first; the incident against a cited rule; Gate 1: it is approved
+→ Ranked candidate chains, corrective-action plan
 → Gate 2: guest reply reviewed through its redaction diff; a person sends
 
 ## Inputs
 
-| Input | Source | Form |
-|---|---|---|
-| The report | The person in chat, a guest e-mail or review, a staff note | Conversation, text, photo |
-| Everything else | What the two members read | See each member |
+The report: the person in chat, a guest e-mail or review, a staff note, a
+photo. Everything else is what the two members read.
 
 ## The six steps
 
-**1. Safety line and the incident.** Load `../incident-writeup/SKILL.md`
-before this step: a chain that works from memory of its members drops their
-rules. The incident is captured as stated, cited against the venue's rule at
-the version in force (or blocked as `requirement_not_located`), scoped
-outward, and every portion is placed across all five places with
-containment, guest side first.
+**1. Safety line and the incident.** Load `../incident-writeup/SKILL.md`. The
+incident is captured, cited or blocked as `requirement_not_located`, scoped,
+and contained across all five places.
 
-**2. History at write time.** Still `incident-writeup`: the search runs now,
-not on request, and says whether the earlier fix held. Notifications are
-drafted, none sent. The incident's register row is written on the user's
-yes, as `awaiting_approval` or `blocked`.
+**2. History at write time.** Still `incident-writeup`: the search runs now;
+notifications are drafted, none sent. The register row is written on the
+user's yes, as `awaiting_approval` or `blocked`.
 
-**Gate 1.** The chain pauses and says so: *"Zastaveno u brány 1, po kroku 2:
-incident je návrh. Než začnu hledat příčinu, potřebuji, aby odpovědná osoba
-potvrdila, co se našlo, pravidlo, rozsah a zadržení. Kdo incident
-schvaluje?"* A missing rule is a reason the incident is not ready; fixing it
+**Gate 1.** *"Zastaveno u brány 1, po kroku 2: incident je návrh. Než začnu
+hledat příčinu, potřebuji, aby odpovědná osoba potvrdila, co se našlo,
+pravidlo, rozsah a zadržení. Kdo incident schvaluje?"* Finding a missing rule
 does not pass the gate, the person's approval does.
 
-**3. Clocks and patterns.** Load `../root-cause/SKILL.md` before this step.
-POS, thermometer and shift clocks are checked on one shared event; if they
-cannot be aligned, time-based correlation is refused and the output says
-which conclusions survive. Clustering and trends are computed against base
-rates.
+**3. Clocks and patterns.** Load `../root-cause/SKILL.md`; its Steps 2 and 3.
 
-**4. Ranked candidate chains.** For and Against on every link, Confirm and
-Kill tests, one cheapest discriminating test. A tie is stated. No chain ends
-on a person.
+**4. Ranked candidate chains**, one cheapest discriminating test.
 
-**5. Corrective-action plan.** Containment done, correction, corrective
-actions each breaking a named link, owners as roles, verification dates, the
-effectiveness check empty on purpose. No action blocks staff. Where the
-earlier fix failed, the plan says why.
+**5. Corrective-action plan**, the effectiveness check empty on purpose.
 
-**6. Guest reply.** When there is a guest, the reply is drafted with its
-redaction diff. **Gate 2**: the manager reviews the diff; a person sends.
-The register row gains the investigation fields.
+**6. Guest reply**, when there is a guest, with its redaction diff, then
+**Gate 2**. The register row gains the investigation fields.
 
 ## Gates
 
 | Gate | Where | What it protects |
 |---|---|---|
-| 1 | After step 2 | Nothing is built on an unconfirmed finding: the responsible person approves the finding, the rule, the scope and the containment |
-| 2 | After step 6 | Nothing reaches a guest without the redaction diff reviewed: no staff names, no internal costs, the finding not softened, the remedy decided by the manager |
+| 1 | After step 2 | The responsible person approves the finding, the rule, the scope and the containment |
+| 2 | After step 6 | The manager reviews the redaction diff (no staff names, no internal costs, the finding not softened) and decides the remedy; a person sends |
 
-Per `../../shared/approval-gates.md`: the approver's name is asked, never
-inferred; a generic "pokračuj" before the draft was seen approves nothing;
-the turn that shows a draft does not also write it.
+Both per `../../shared/approval-gates.md`.
 
 ## Resuming
 
-The chain's state lives in files, so a new chat continues where this one
-stopped:
-
-- `report-output/records/incident/<venue_id>_<incident_ref>.yaml`: the incident and its
-  `approval_state`.
-- The register row `<venue_id>_<incident_ref>`: `status`, investigation
-  fields.
-- `napravna-opatreni-<incident_ref>-v<n>.docx` and
-  `odpoved-hostovi-<incident_ref>-v<n>.docx` with the diff and the redaction
-  log.
-
-On *"pokračuj v incidentu 2026-0042"*: read the record and the row, name
-the gate reached (*"Incident je schválený, plán je hotový, odpověď hostovi
-čeká na kontrolu rozdílů."*), and continue from there. Nothing is redone that
-a person already approved.
+The chain's state lives in
+`report-output/records/incident/<venue_id>_<incident_ref>.yaml`
+(`approval_state`), the register row `<venue_id>_<incident_ref>`,
+`napravna-opatreni-<incident_ref>-v<n>.docx` and
+`odpoved-hostovi-<incident_ref>-v<n>.docx` with the diff and the redaction log.
+On *"pokračuj v incidentu 2026-0042"*: read the record and the row, name the
+gate reached (*"Incident je schválený, plán je hotový, odpověď hostovi čeká na
+kontrolu rozdílů."*), and continue. Nothing is redone that a person already
+approved.
 
 ## Output
 
-Per `../../shared/replies.md`: the incident write-up in the venue's template,
-the containment table, the history line, the ranked candidates with the
-cheapest test, the corrective-action plan, the evidence appendix with its
-figures block (`../../shared/computed-figures.md`), the guest reply in its
-outbound block with the diff in the internal block. **The chain writes no
-register row of its own**: `incident-writeup` writes the row, `root-cause`
-adds to it, one row per incident. The register is reported once, at the
-end: *"Aktualizováno **<Venue>: Registr incidentů**, <url>."* only when a
-publish returned a URL in this run.
+What the two members print, per `../../shared/replies.md`. **The chain writes
+no register row of its own**; the register is reported once, at the end.
 
 ## Edge cases and failure modes
 
-- **The rule cannot be located.** Blocks at step 1; containment and history
-  still ran. A complete, honest outcome.
 - **Nobody can approve tonight.** The chain stops at gate 1 with everything
   saved; containment is not delayed by the gate.
-- **Clocks cannot be aligned.** Step 3 refuses time correlation; supplier,
-  batch and item clustering still run, labelled.
-- **Two candidates tied.** Both presented; the plan's first action is the
-  test that separates them.
-- **No guest involved** (a cold room found warm at opening). Step 6 has no
-  reply; gate 2 does not apply and the chain closes on the plan.
+- **Two candidates tied.** The plan's first action is the test that separates
+  them.
+- **No guest involved.** Gate 2 does not apply; the chain closes on the plan.
 - **The cause points at the supplier.** Continue in
-  `incident-to-alternate-supplier`; this chain does not draft price
-  requests.
+  `incident-to-alternate-supplier`; this chain does not draft price requests.
 
 ## Degradation
 
-| Not available | What happens |
-|---|---|
-| Hospodskej connector | Both members run on files and the conversation; say so once |
-| HACCP plan | Blocked at step 1 with what was searched |
-| Temperature history | No trend check; stated in the appendix |
-| Any history source | `no_searchable_history`, never "first occurrence" |
-| Artifact tools | Documents unaffected; register saved as a file with "Registr incidentů nebyl aktualizován" |
+As in each member. A missing HACCP plan blocks at step 1, with containment
+and history still run.
 
 ## Chain position
 
-**This is Chain 2 itself.** Members: `incident-writeup`, `root-cause`. When
-the leading cause is purchased goods and not tied, Chain 5
-(`incident-to-alternate-supplier`) takes over from step 4.
+**This is Chain 2 itself.** When the leading cause is purchased goods and not
+tied, Chain 5 (`incident-to-alternate-supplier`) takes over from step 4.
 
 ## Reference files
 
-| File | Load when |
-|---|---|
-| `../incident-writeup/SKILL.md` | Before steps 1 and 2 |
-| `../root-cause/SKILL.md` | Before steps 3 to 6 |
-| `../../shared/contracts/incident.md` | The hand-off, and what blocks root cause |
-| `../../shared/contracts/incident-register-record.md` | Whenever the register is written |
-| `../../shared/approval-gates.md` | At both gates |
+Both members' `SKILL.md`, at the steps named above;
+`../../shared/contracts/incident.md` for the hand-off and what blocks root
+cause.

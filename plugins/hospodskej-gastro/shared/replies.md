@@ -58,7 +58,8 @@ A draft that cannot go out yet is marked `DRŽENO` with the reason
 Everything a skill saves goes under the working folder: reports and pages in
 `report-output/`, records (contracts) in `report-output/records/`, and the
 morning pulse chain's run in `pulse-output/` (with its records in
-`pulse-output/records/`). Documents for sending use the names above. Never
+`pulse-output/records/`). Orders are kept in `objednavky/`, supplier requests
+and event inquiries in `poptavky/`. Documents for sending use the names above. Never
 save outside the working folder.
 
 ## Records are never pasted raw

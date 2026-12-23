@@ -6,130 +6,92 @@ compatibility: "Requires none. Chains incident-writeup, root-cause and supplier-
 
 # Incident to alternate supplier
 
-Chain 5. `incident-writeup` → `root-cause` → `supplier-sourcing`.
+Chain 5. `incident-writeup` → `root-cause` → `supplier-sourcing`. Load each
+member before its steps: a chain that works from memory of its members drops
+their rules.
 
-The cross-area chain: a kitchen finding that starts a purchasing action. In
-a venue those live in different heads, the chef's and the owner's, and the
-usual result is that the second warm delivery is complained about by phone,
-the third is accepted because service starts in twenty minutes, and nobody
-has asked another supplier for a price by the time the fourth arrives.
-
-**A supplier-caused determination is a commercial claim.** It says a named
-supplier caused a food-safety problem, and it can end a long relationship or
-breach an exclusive contract. So it waits for evidence that is not tied and
-for a named person.
+**A supplier-caused determination is a commercial claim**: it can end a long
+relationship or breach an exclusive contract, so it waits for evidence that is
+not tied and for a named person.
 
 **Quick start**
 
-→ Incident written, contained, history searched; `detected_at` stamped
-→ Inherited gate: the incident is approved
-→ Cause found against the goods; flag only if leading and not tied; `cause_determined_at` stamped
+→ Incident written, contained and approved
+→ Cause found against the goods; flag only if leading and not tied
 → Gate 1: a named person approves the supplier-caused determination
-→ Corrective action recorded; reklamace to the current supplier drafted
-→ Price requests from the item spec; `sourcing_started_at` stamped
-→ Gate 2: nothing reaches a supplier unreleased
+→ Reklamace and price requests drafted; Gate 2: nothing sent unreleased
 
 ## Inputs
 
-| Input | Source | Form |
-|---|---|---|
-| The incident report | Staff, a receiving check, a guest | Conversation, photo, delivery note |
-| The venue's supplier list and recent invoices | `list_suppliers`, `list_invoices` | Connector, files |
-| Everything else | What the three members read | See each member |
+The incident report, `list_suppliers` and `list_invoices` or their files, and
+what the three members read.
 
 ## The five steps
 
-**1. The incident.** Load `../incident-writeup/SKILL.md` before this step:
-a chain that works from memory of its members drops their rules. Written
-against the venue's rule, five places addressed, history searched now
-(same supplier, same item), reklamace drafted. `detected_at` is stamped.
-**Before step 2 the incident must be approved** (inherited from Chain 2,
-gate 1).
+**1. The incident.** Load `../incident-writeup/SKILL.md`. History is searched
+for the same supplier and item; the reklamace is drafted.
 
-**2. The cause, against the goods.** Load `../root-cause/SKILL.md` before
-this step. The question is whether failures cluster by delivery, batch or
-supplier rather than by shift, station or time of day, against base rates,
-with delivery-temperature evidence read for air versus core. **The flag is
-raised only when the leading candidate runs through the goods and is not
-tied.** A tie stops the chain here with the test that separates the
-candidates (often: measure the next delivery at the door). When raised, the
-flag is stamped `cause_determined_at` and carries `evidence_against` and
-`competing_candidates`.
+**2. The cause, against the goods.** Load `../root-cause/SKILL.md`. Do
+failures cluster by delivery, batch or supplier rather than by shift, station
+or time of day, against base rates, with delivery temperatures read for air
+versus core? **The flag is raised only when the leading candidate runs through
+the goods and is not tied.** A tie stops the chain here with the test that
+separates the candidates (often: measure the next delivery at the door).
 
 **Gate 1.** *"Zastaveno u brány 1, po kroku 2: návrh určení, že příčinou je
 dodavatel Drůbež Vzorová s.r.o. Je to obchodně vážné tvrzení. Kdo ho
 potvrzuje?"*
 
-**3. Corrective action recorded.** Still `root-cause`: the plan, including
-what changes at the venue's own receiving, because a warm delivery that was
-signed for is also the venue's step that did not hold.
+**3. Corrective action recorded.** Still `root-cause`: the plan includes what
+changes at the venue's own receiving, because a warm delivery that was signed
+for is also the venue's step that did not hold.
 
-**4. Price requests.** Load `../supplier-sourcing/SKILL.md` before this
-step. It checks the flag's approval itself (it does not assume it), checks
-whether this is the only supplier of the item, stamps `sourcing_started_at`,
+**4. Price requests.** Load `../supplier-sourcing/SKILL.md`. It checks the
+flag's approval itself, checks whether this is the only supplier of the item,
 and drafts comparable price requests from the flag's `item_spec`.
 
-**5. Release.** **Gate 2**: the reklamace to the current supplier and every
-price request are drafts until a person releases and sends them. The chain
-ends at release; the comparison and the buyer's decision continue in
+**5. Release** through **Gate 2**. The comparison continues in
 `supplier-sourcing`, and the buyer decides.
 
 ## Gates
 
 | Gate | Where | What it protects |
 |---|---|---|
-| Inherited | Before step 2 | The incident is approved by the responsible person |
+| Inherited from Chain 2 | Before step 2 | The incident is approved by the responsible person |
 | 1 | After step 2 | A supplier is named as the cause only with a named person's approval, on a leading candidate that is not tied |
-| 2 | Step 5 | Nothing reaches any supplier, current or new, unreleased |
-
-The flag's `approval_state` is part of its payload, and `supplier-sourcing`
-blocks on anything not approved (`../../shared/contracts/supplier-caused-flag.md`).
+| 2 | Step 5 | The reklamace and every price request stay drafts until a person releases and sends them |
 
 ## Three timestamps, not two
 
-| Stamp | Written by | On |
-|---|---|---|
-| `detected_at` | `incident-writeup` | The incident |
-| `cause_determined_at` | `root-cause`, when the flag is raised | The flag |
-| `sourcing_started_at` | `supplier-sourcing`, when the first request is drafted for release | Its own sourcing record |
-
-**The middle one is the one that gets dropped and the only one that cannot
-be reconstructed.** The output says so beside it every run: *"cause_determined_at
-je prostřední ze tří časů; zpětně ho doplnit nejde."* Without it, a week of
-honest investigation and two weeks of nobody asking another supplier
-collapse into one number, and the second half, the one this chain shortens,
-disappears.
+`detected_at` on the incident, `cause_determined_at` on the flag when it is
+raised, `sourcing_started_at` on `supplier-sourcing`'s own record when the
+first request is drafted for release. All three are printed in one table every
+run, and beside the middle one: *"cause_determined_at je prostřední ze tří
+časů; zpětně ho doplnit nejde."*
 
 ## Resuming
 
 State lives in `report-output/records/incident/<venue_id>_<incident_ref>.yaml`,
-`report-output/records/supplier-caused-flag/<venue_id>_<incident_ref>.yaml` (its
-`approval_state` and stamps) and `supplier-sourcing`'s own records. On
-*"pokračuj s dodavatelem k incidentu 2026-0042"*, read them, name the gate
-reached, and continue. Stamps already written are never rewritten.
+`report-output/records/supplier-caused-flag/<venue_id>_<incident_ref>.yaml` and
+`supplier-sourcing`'s own records. On *"pokračuj s dodavatelem k incidentu
+2026-0042"*, read them, name the gate reached, and continue. Stamps already
+written are never rewritten.
 
 ## Output
 
-Per `../../shared/replies.md`: two audiences, two outputs. **Kitchen and
-quality**: the incident, containment, candidates, corrective-action plan,
-and the register row (written by the members, never a third time by the
-chain). **Purchasing**: the flag summary, the single-supplier warning if
-any, the reklamace and the price requests, each in its own outbound block.
-The three stamps are printed in one table.
+Per `../../shared/replies.md`, for two audiences. **Kitchen and quality**: the
+incident, candidates, corrective-action plan and the register row (written by
+the members, never by the chain). **Purchasing**: the flag summary, any
+single-supplier warning, the reklamace and the price requests, each in its own
+outbound block.
 
 ## Edge cases and failure modes
 
-- **Tied candidates.** No flag; the chain stops at step 2 with the
-  separating test. A tie is not a lead.
-- **Approved but low confidence.** Sourcing proceeds labelled as
-  precautionary, not as a response to a proven failure.
 - **The only supplier of the item.** Said loudly, before any request: losing
   them without an alternative stops a dish.
 - **Exclusive supply contract** (a brewery's draught contract, a coffee
   roaster's machine loan). Asking others may breach it; the owner decides
   before any request is released.
-- **The venue's own receiving also failed.** Both are in the plan; the flag
-  does not erase the venue's step.
 
 ## Degradation
 
@@ -137,21 +99,14 @@ The three stamps are printed in one table.
 |---|---|
 | Invoices and supplier list | Supplier history and single-supplier check from files or asked; said so |
 | Delivery-temperature evidence | A supplier-caused flag usually cannot be reached; say that rather than reach it on weaker grounds |
-| `item_spec` | `supplier-sourcing` blocks the requests and asks for it |
-| Any history source | `no_searchable_history`, never "first occurrence" |
 
 ## Chain position
 
-**This is Chain 5 itself.** Members: `incident-writeup`, `root-cause`,
-`supplier-sourcing`. Shares steps 1 to 3 with Chain 2
+**This is Chain 5 itself.** Shares steps 1 to 3 with Chain 2
 (`incident-to-corrective-action`).
 
 ## Reference files
 
-| File | Load when |
-|---|---|
-| `../incident-writeup/SKILL.md` | Before step 1 |
-| `../root-cause/SKILL.md` | Before steps 2 and 3 |
-| `../supplier-sourcing/SKILL.md` | Before steps 4 and 5 |
-| `../../shared/contracts/supplier-caused-flag.md` | The cross-area hand-off and its stamps |
-| `../../shared/approval-gates.md` | At every gate |
+The three members' `SKILL.md`, at the steps named above;
+`../../shared/contracts/supplier-caused-flag.md` for the hand-off, its blocks
+and its stamps; `../../shared/approval-gates.md` at every gate.

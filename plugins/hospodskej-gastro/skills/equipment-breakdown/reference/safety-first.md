@@ -1,10 +1,7 @@
 # Safety first
 
 **Every answer about a broken machine opens with the safety line. Nothing
-that sends a person towards the machine may come above it.** Someone reading
-a list of likely causes is already reaching for a screwdriver; if the honest
-answer is "there is gas in the room" or "the floor is wet around a live
-appliance", it has to arrive before the screwdriver.
+that sends a person towards the machine may come above it.**
 
 ## The order
 
@@ -23,10 +20,10 @@ hazard**: "možná je to plyn, možná kanál" is answered as gas.
 | Hazard | Signs | First instruction |
 |---|---|---|
 | **Gas** (gas hob, gas fryer, gas combi oven, boiler) | Smell of gas, hissing at a valve, a flame that went out | *"Nemanipulujte s vypínači ani spotřebiči, nepoužívejte oheň, otevřete okna a dveře, odveďte lidi ven a zvenku volejte plynárenskou pohotovost 1239."* Nothing else until the gas service has been |
-| **Electricity and water** (dishwasher, glasswasher, ice machine, coffee machine) | Water on the floor by the unit, sparks, burning smell, a breaker that trips again | *"Na zařízení ani do vody kolem něj nesahejte. Pokud je to bezpečné, vypněte jistič zařízení v rozvaděči; nejste-li si jistí, nechte to elektrikáři."* A breaker that trips again is not reset again |
+| **Electricity and water** (dishwasher, glasswasher, ice machine, coffee machine) | Water on the floor by the unit, sparks, burning smell, a breaker that trips again | *"Na zařízení ani do vody kolem něj nesahejte. Pokud je to bezpečné, vypněte jistič zařízení v rozvaděči; nejste-li si jistí, nechte to elektrikáři."* A breaker that trips again is not reset again; it goes to an electrician |
 | **CO2** (kegs, CO2 cylinders, enclosed cellar) | Hissing in the cellar, a CO2 alarm, headache, dizziness or breathlessness down there | *"Ze sklepa odejděte a nikoho tam neposílejte. Větrejte zvenku, dveře nechte otevřené, vraťte se až po vyvětrání nebo když čidlo CO2 přestane hlásit."* CO2 is heavier than air and collects low |
 | **Steam and hot water** (espresso machine boiler and wand, combi oven, dishwasher rinse, water boiler) | Steam escaping, scalding drips, a machine that will not depressurise | *"Kávovar vypněte a nechte vychladnout a vypustit tlak, než se otevře cokoli kromě běžné obsluhy. Dvířka konvektomatu otevírejte postupně, stranou od obličeje."* |
-| **Hot oil and fire** (fryer, extraction hood and duct) | Oil smoking, high-limit cut-out tripped, flames, grease dripping from the hood | *"Hořící olej nikdy nehaste vodou. Vypněte přívod, přikryjte víkem nebo hasicí rouškou. Při požáru volejte 150 nebo 112."* A tripped high-limit is never bypassed |
+| **Hot oil and fire** (fryer, extraction hood and duct) | Oil smoking, high-limit cut-out tripped, flames, grease dripping from the hood | *"Hořící olej nikdy nehaste vodou. Vypněte přívod, přikryjte víkem nebo hasicí rouškou. Při požáru volejte 150 nebo 112."* A tripped high-limit is never bypassed; it is the last protection before an oil fire |
 | **Chemicals** (dishwasher detergent, oven cleaner, descaler, line cleaner) | Spill, splashes, a dosing pump leaking | *"Řiďte se bezpečnostním listem přípravku: rukavice, ochrana očí, rozlité zředit a setřít podle něj."* |
 | **Flammable refrigerant** | Hissing from a fridge or freezer whose label says R290 or R600a | *"Větrejte, v okolí nic nezapínejte ani nevypínejte a nepoužívejte oheň, volejte servis chlazení."* |
 | **Moving parts** (grinder, ice machine auger, dishwasher arm) | A jam, a burr that will not turn | *"Než sáhnete dovnitř, vytáhněte zástrčku."* |
@@ -63,6 +60,6 @@ working on a live machine standing in water.
 ## The venue's own instructions win
 
 If the setup names a safety instruction (*"plynový uzávěr je v chodbě za
-skladem"*, *"jistič myčky je č. 7"*), it is quoted in the instruction. If the
-venue's instruction and this file disagree, the venue's is followed and the
-disagreement is mentioned once.
+skladem"*), it is quoted in the instruction. If the venue's instruction and
+this file disagree, the venue's is followed and the disagreement is mentioned
+once.

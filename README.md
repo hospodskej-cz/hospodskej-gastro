@@ -24,7 +24,7 @@ and also works from exported files when a venue has no connector.
 
 ## License and contact
 
-Apache-2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Questions:
+Apache-2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE.md). Questions:
 info@hospodskej.cz.
 
 This repository is generated from Hospodskej's private source on each

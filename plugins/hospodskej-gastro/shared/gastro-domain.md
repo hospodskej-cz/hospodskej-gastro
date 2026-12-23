@@ -131,7 +131,7 @@ correction carries a reason and an audit trail.
   their own shifts and tasks.
 - **Nothing blocks staff.** A proposed process may remind, report or follow
   up; it may not stop someone from clocking in, filing a closing, or serving.
-- Labour cost comes from a loaded hourly rate in setup or environment, never
+- Labour cost comes from a loaded hourly rate on the rates page, never
   from an individual's wage (the connector does not expose wages).
 - **No one is named as a suspect.** Differences concentrated in one shift are
   reported as such, for the manager to look at in person.

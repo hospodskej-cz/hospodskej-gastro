@@ -1,10 +1,7 @@
 # The interview script
 
-Load when running the interview. **One question per message**, in the
-manager's words, with one line before each step saying what it is for. A
-question a document or `get_restaurant_info` already answered becomes
-*confirm or correct*, naming the source. **"Nevím, musel bych se zeptat" is a
-complete answer**, always met with the same line:
+**One question per message**, in the manager's words. **"Nevím, musel bych se
+zeptat" is a complete answer**, always met with the same line:
 
 *"V pořádku, dám to do seznamu toho, co chybí, a jedeme dál."*
 
@@ -21,13 +18,13 @@ musím zeptat."*
 | POS | *"Na čem markujete? Jakou máte pokladnu?"* |
 | Accounting | *"Kdo vám vede účetnictví a v čem, víte to?"* ("Má to účetní u sebe" is a full answer: route = the accountant's export) |
 | Card terminal | *"Přes jakou banku nebo terminál vám chodí platby kartou?"* |
-| Reservations | *"Berete rezervace? Kam je zapisujete?"* (a paper book is a valid answer) |
+| Reservations | *"Berete rezervace? Kam je zapisujete?"* |
 | Suppliers | *"Jak objednáváte u dodavatelů? Telefonem, mailem, přes nějaký portál?"* |
 | Hospodskej | *"Používáte aplikaci Hospodskej?"* |
 
-After the last: the connector test (SKILL.md Step 1). For each named system
-with no connector, one line and nothing more: *"Pro Pohodu tu konektor není.
-Zatím pojedeme z exportu, možnosti napojení probereme na konci."*
+After the last: the connector test. For each named system with no connector, one
+line: *"Pro Pohodu tu konektor není. Zatím pojedeme z exportu, možnosti napojení
+probereme na konci."*
 
 ## Step 2: documents
 
@@ -41,9 +38,8 @@ máte sepsané. Cokoli můžete přeskočit:*
 *- jednu nabídku na akci, kterou jste opravdu posílali, a jednu objednávku dodavateli*
 *Smlouvy a doklady zaměstnanců sem neposílejte."*
 
-The skip tag is added only for what a live connector actually returned. From
-the menu, the sections and the date of the last menu change are read and
-confirmed (*"Lístek je z 1. 12., sedí?"*).
+The skip tag is added only for what a live connector actually returned. The
+menu's sections and last change are confirmed (*"Lístek je z 1. 12., sedí?"*).
 
 ## Step 3: exports
 
@@ -57,8 +53,7 @@ Then: *"Jak často tenhle soubor vzniká a za jaké období?"*
 
 ## Step 4: business day and opening hours
 
-The questions are in `business-day-and-time.md`. The one that is never skipped:
-*"Když v pátek prodáte pivo v půl druhé ráno, patří do pátku, nebo do soboty?"*
+In `business-day-and-time.md`; its boundary question is never skipped.
 
 ## Step 5: stations and equipment
 
@@ -70,8 +65,7 @@ Třeba kuchyň, bar, výdej, pizza pec, myčka."* Then per station:
 - *"Kdo vám to opravuje? Stačí firma."*
 - Bar only: *"Kolik máte píp a jak často se čistí vedení? Měřili jste někdy,
   kolik piv reálně natočíte z padesátilitrového sudu?"*
-- Once: *"Kde je hlavní uzávěr plynu, vody a hlavní jistič?"* (what a breakdown
-  or a gas smell needs first)
+- Once: *"Kde je hlavní uzávěr plynu, vody a hlavní jistič?"*
 
 ## Step 6: suppliers
 
@@ -102,14 +96,12 @@ udělám vzor."*
 - *"Dají se prostory spojit? A platí to i v zimě, nebo jen se zahrádkou?"*
 - *"Kolik jídel kuchyň zvládne vydat najednou, třeba na raut?"*
 - *"Jaké podmínky dáváte hostům: zálohu, storno, minimální útratu, dortovné,
-  korkovné?"* These go on offers, so they belong on the setup page, not with the
-  internal rates.
+  korkovné?"*
 
 ## Step 9: rates
 
 Before: *"Teď pár čísel pro kalkulace. Uložím je jen na vaši soukromou stránku se
-sazbami, nikdy do nastavení, které se dá sdílet, a nikdy do nabídky pro hosta.
-Kdo chce přísnější cestu, nastaví je jako proměnné prostředí."*
+sazbami, nikdy do nastavení, které se dá sdílet, a nikdy do nabídky pro hosta."*
 
 | Rate | Question |
 |---|---|
@@ -120,9 +112,6 @@ Kdo chce přísnější cestu, nastaví je jako proměnné prostředí."*
 | Stale inquiry | *"Po kolika dnech bez odpovědi je poptávka na akci pro vás mrtvá?"* |
 | Who | *"Koho mám uvést jako toho, kdo sazby potvrdil?"* |
 
-A variable already set in the environment is not asked: *"Hodinová sazba je
-nastavená v prostředí, ta platí."*
-
 ## Step 10: the yes
 
 *"Tohle je celé nastavení. Mám ho uložit? Odpovězte „ano“ (soukromá stránka i
@@ -131,7 +120,6 @@ soubor), nebo „ano, jen soubor“."* Nothing else in that message asks anythin
 ## Step 11: connector options
 
 *"Chcete teď projít, jak by šla napojit Pohoda a terminál ČSOB, nebo později?"*
-"Později" ends it.
 
 ## Reconfigure
 

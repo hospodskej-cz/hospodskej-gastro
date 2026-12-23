@@ -122,9 +122,9 @@ accounting exports. A file you drag in is a valid first source.
 
 ## What the plugin runs, reads and writes
 
-- **Runs** one local script, `shared/scripts/figures.py` (Python standard
-  library only, no network access), to compute sums, ratios and counts from
-  the CSV or JSON data you give it.
+- **Runs** no code of its own; the plugin is text only. Where a figure has to
+  be computed from a file, Claude writes a short calculation in your session,
+  under that session's own permissions.
 - **Reads** the connectors you have enabled, chiefly the Hospodskej connector
   (read-only, one venue at a time), and the files you hand it.
 - **Searches the web** only in two places, and only with your request in
@@ -132,7 +132,8 @@ accounting exports. A file you drag in is a valid first source.
   supports) and supplier-sourcing (to find candidate suppliers).
 - **Writes** files in your working folder: `venue-setup.md`,
   `venue-rates.local.md` (your private rates), and reports under
-  `report-output/` and `pulse-output/`.
+  `report-output/`, `pulse-output/`, `objednavky/` (orders) and `poptavky/`
+  (supplier requests, event inquiries).
 - **Publishes** two dashboards (operations, incident register) only when your
   session has an artifact tool, and only as private pages you choose whether
   to share.
@@ -146,10 +147,10 @@ accounting exports. A file you drag in is a valid first source.
 
 | | |
 |---|---|
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Skills | 17 atomic + 5 chains |
 | Contracts | 13 (`shared/contracts/`) |
 | Connectors | Hospodskej (read-only, enabled in connector settings) |
 | Output language | Czech |
 | Publisher | Hospodskej, https://hospodskej.cz, info@hospodskej.cz |
-| License | Apache-2.0 (see `LICENSE` and `NOTICE`) |
+| License | Apache-2.0 (see `LICENSE` and `NOTICE.md`) |

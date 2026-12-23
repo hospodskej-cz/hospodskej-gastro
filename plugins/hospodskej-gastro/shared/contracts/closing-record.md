@@ -4,9 +4,8 @@ The result of reconciling one venue's closing for one business day: whether a
 closing exists, the expected-cash equation term by term, the difference and
 its decomposition into concrete items with evidence, the remainder with its
 size, the context (closer's explanation, manager's notes) and the corrections
-handed over. It exists so that the morning report never re-derives a closing
-from memory and never turns a missing closing into "rozdíl 0 Kč". It carries
-no employee names: operations are identified by kind, time and amount.
+handed over. A missing closing is never "rozdíl 0 Kč". It carries no employee
+names: operations are identified by kind, time and amount.
 
 `contract_version: 1`
 
@@ -104,99 +103,3 @@ Items + remainder = difference to the haléř.
   `rejected_after_closing` (note only). Candidates use the same codes.
 - **`cause`** (closer's explanation, closed set): `tip_in_cash`,
   `card_terminal_mismatch`, `wrong_change`, `unrecorded_expense`, `unknown`.
-
-## Worked example
-
-```yaml
-contract_version: 1
-record_key: bistro-u-lipy_2026-12-18
-venue_id: bistro-u-lipy
-venue_name_verbatim: "Bistro U Lípy"
-business_date: 2026-12-18
-day_boundary: "den končí ve 04:00"
-mode: full
-run_timestamp: 2026-12-19T08:05:00+01:00
-state: filed_decomposed
-sources:
-  - { source: hospodskej, kind: connector, as_of: 2026-12-18T23:58:00+01:00, coverage: "uzávěrka + pokladna" }
-  - { source: terminal_slip, kind: file, as_of: 2026-12-18T23:55:00+01:00, coverage: "1 terminál" }
-closings:
-  - closing_id_verbatim: "7f3c2a10-5b1e-4c7d-9a61-2e8f0c4d9b11"
-    closing_id_normalized: "7f3c2a10"
-    window_start: 2026-12-17T23:49:00+01:00
-    window_end: 2026-12-18T23:58:00+01:00
-    currency: CZK
-    revenue_gross: 52140.00
-    payments:
-      card: { amount: 34600.00, state: entered }
-      qr: { amount: 1980.00, state: entered }
-      meal_vouchers: { amount: null, state: not_configured }
-      bank_transfer: { amount: null, state: not_configured }
-      other: { amount: null, state: not_configured }
-    cash_sales: 15560.00
-    opening_base: 2000.00
-    opening_base_source: previous_closing
-    payouts: { advances: 500.00, purchases: 380.00, other: 0.00 }
-    deposits: 0.00
-    write_off_deduction: { amount: 0.00, percent: 0 }
-    tips_from_drawer: null
-    fictitious_cash: 640.00
-    fictitious_cash_unavailable: false
-    excluded_cash: null
-    mirror_difference: null
-    cash_expected: 16040.00
-    cash_expected_stored: 16040.00
-    cash_counted: 13800.00
-    difference: -2240.00
-    difference_items:
-      - { code: rejected_operation, label_cs: "Zamítnutý výdej 200 Kč (18:40)", amount: -200.00,
-          evidence_cs: "výdej se stavem zamítnuto, rozhodnuto před odevzdáním", provenance: "list_cash_operations 2026-12-17..2026-12-18" }
-      - { code: base_missing, label_cs: "Základ 2 000 Kč nejspíš není v napočtené hotovosti", amount: -2000.00,
-          evidence_cs: "s připočteným základem by rozdíl klesl na 40 Kč", provenance: "investigate_closing difference_items" }
-    remainder: { amount: -40.00, label_cs: "Chybí v kase" }
-    candidates:
-      - { code: single_note_or_coins, amount: -40.00, check_cs: "rozpis po nominálech: chybí dvě dvacetikoruny?" }
-    terminal_check: { terminal_total: 34910.00, matched_combination_cs: "kartě v pokladně se spropitným kartou 310 Kč", gap: 0.00 }
-    voids: { count: 6, value_gross: 1486.00, after_payment_count: 3 }
-    closer_explanation: { cause: unknown, note_verbatim: "Počítáno dvakrát, vyšlo to stejně.", at: 2026-12-18T23:57:00+01:00 }
-    manager_notes_verbatim: []
-    hospodskej_approval: awaiting
-    manual_correction: null
-    findings:
-      - { level: ok, text_cs: "Terminál 34 910 Kč odpovídá kartě v pokladně se spropitným kartou a sedí.", provenance: "analyze_closing terminal_total=34910" }
-      - { level: check, text_cs: "3 storna po zaplacení za 1 120 Kč; do hotovosti nevstupují.", provenance: "get_pos_voids_summary 2026-12-18" }
-    provenance: ["investigate_closing 7f3c2a10", "get_closing 7f3c2a10", "list_cash_operations 2026-12-17..2026-12-18"]
-uncovered_days: []
-pattern_note_cs: null
-corrections_handed_over:
-  - { what_cs: "Ověřit, zda základ 2 000 Kč zůstal v šuplíku mimo napočtenou hotovost; pokud ano, opravit napočtenou hotovost s důvodem",
-      where_in_app_cs: "Uzávěrky, detail uzávěrky, oprava", effect_cs: "rozdíl klesne na −240 Kč" }
-  - { what_cs: "Potvrdit uzávěrku s poznámkou (nesedící kasa ji vyžaduje)", where_in_app_cs: "Uzávěrky, detail uzávěrky", effect_cs: "uzávěrka přestane čekat na potvrzení" }
-approval_state: draft
-approved_by: not given
-approved_at: null
-```
-
-The same venue a day later, run at 01:10 before the closing was filed:
-
-```yaml
-contract_version: 1
-record_key: bistro-u-lipy_2026-12-19
-venue_id: bistro-u-lipy
-venue_name_verbatim: "Bistro U Lípy"
-business_date: 2026-12-19
-day_boundary: "den končí ve 04:00"
-mode: check
-run_timestamp: 2026-12-20T01:10:00+01:00
-state: missing
-sources:
-  - { source: hospodskej, kind: connector, as_of: 2026-12-20T00:52:00+01:00, coverage: "pokladna, žádná uzávěrka po 18. 12. 23:58" }
-closings: []
-uncovered_days:
-  - { date: 2026-12-19, kind: open_tail, pos_revenue_gross: 41280.00 }
-pattern_note_cs: null
-corrections_handed_over: []
-approval_state: draft
-approved_by: not given
-approved_at: null
-```
